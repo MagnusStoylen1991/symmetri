@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symmetrier</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+button{
+    padding:10px 20px;
+    margin:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+    margin-top:30px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.15);
+}
+
+.top-area{
+    width:240px;
+    height:180px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.demo{
+    margin-top:15px;
+}
+
+svg{
+    background:#fafafa;
+    border:1px solid #ddd;
+}
+
+.label{
+    font-weight:bold;
+    margin-top:15px;
+}
+
+.info{
+    color:#555;
+    font-size:14px;
+}
+
+/* ================================= */
+/* FIGUR 1 - SPEILING                */
+/* ================================= */
+
+.mirror-shape{
+    width:110px;
+    height:110px;
+    background:#e74c3c;
+    border:2px solid #b03a2e;
+    transition:.8s;
+
+    clip-path:polygon(
+        15% 15%,
+        70% 5%,
+        100% 50%,
+        70% 95%,
+        15% 85%,
+        0% 50%
+    );
+}
+
+.flip{
+    transform:scaleX(-1);
+}
+
+/* ================================= */
+/* FIGUR 2 - SKJEVT HUS              */
+/* ================================= */
+
+.house-wrapper{
+    width:120px;
+    height:120px;
+    position:relative;
+    transition:.8s;
+    transform-origin:center;
+}
+
+.house-wrapper.rotate180{
+    transform:rotate(180deg);
+}
+
+.house-body{
+    position:absolute;
+    width:58px;
+    height:55px;
+    background:#79a8d8;
+    border:2px solid #3a6ea5;
+    left:35px;
+    top:45px;
+    transform:skew(-12deg) rotate(-18deg);
+}
+
+.house-roof{
+    position:absolute;
+    width:0;
+    height:0;
+    border-left:38px solid transparent;
+    border-right:38px solid transparent;
+    border-bottom:42px solid #79a8d8;
+    left:22px;
+    top:10px;
+    transform:rotate(-18deg);
+}
+
+/* ================================= */
+/* FIGUR 3 - STJERNE                 */
+/* ================================= */
+
+.star-container{
+    width:120px;
+    height:120px;
+    transition:.8s;
+    background:white;
+    border:none;
+}
+
+.rotate72{
+    transform:rotate(72deg);
+}
+
+/* ================================= */
+
+.axis{
+    stroke:black;
+    stroke-width:2;
+}
+
+.helper{
+    stroke:#555;
+    stroke-width:1.5;
+    stroke-dasharray:6 4;
+    fill:none;
+}
+
+.text{
+    font-size:13px;
+    font-family:Arial;
+}
+</style>
+</head>
+<body>
+
+<h1>Symmetrier i figurer</h1>
+
+<button onclick="toggleMirror()">Speilingssymmetri</button>
+<button onclick="togglePoint()">Punktsymmetri</button>
+<button onclick="toggleRotation()">Rotasjonssymmetri</button>
+
+<div class="container">
+
+    <!-- ===================================== -->
+    <!-- SPEILINGSYMMETRI                      -->
+    <!-- ===================================== -->
+
+    <div class="card">
+
+        <div class="top-area">
+            <div id="mirrorFigure" class="mirror-shape"></div>
+        </div>
+
+        <div class="demo">
+
+            <svg width="240" height="130">
+
+                <line x1="120" y1="10" x2="120" y2="120" class="axis"/>
+
+                <line x1="70" y1="20" x2="170" y2="20" class="helper"/>
+                <line x1="95" y1="65" x2="145" y2="65" class="helper"/>
+                <line x1="70" y1="110" x2="170" y2="110" class="helper"/>
+
+                <polygon
+                    points="70,20 25,35 10,65 25,95 70,110 95,65"
+                    fill="#f4b4ad"
+                    stroke="#b03a2e"
+                    stroke-width="2"/>
+
+                <polygon
+                    points="170,20 215,35 230,65 215,95 170,110 145,65"
+                    fill="#f4b4ad"
+                    stroke="#b03a2e"
+                    stroke-width="2"/>
+
+            </svg>
+
+        </div>
+
+        <div class="label">Speilingssymmetri</div>
+        <div class="info">Speiling om en symmetrilinje.</div>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- PUNKTSYMMETRI                         -->
+    <!-- ===================================== -->
+
+    <div class="card">
+
+        <div class="top-area">
+
+            <div id="pointFigure" class="house-wrapper">
+                <div class="house-roof"></div>
+                <div class="house-body"></div>
+            </div>
+
+        </div>
+
+        <div class="demo">
+
+            <svg width="240" height="130">
+
+                <!-- Venstre hus -->
+
+                <polygon
+                    points="35,60 65,25 95,55"
+                    fill="#d7e6f7"
+                    stroke="#3a6ea5"
+                    stroke-width="2"/>
+
+                <polygon
+                    points="42,60 88,50 95,95 48,105"
+                    fill="#d7e6f7"
+                    stroke="#3a6ea5"
+                    stroke-width="2"/>
+
+                <!-- Rød side -->
+
+                <line
+                    x1="88"
+                    y1="50"
+                    x2="95"
+                    y2="95"
+                    stroke="red"
+                    stroke-width="4"/>
+
+                <!-- Høyre hus -->
+
+                <polygon
+                    points="205,70 175,105 145,75"
+                    fill="#d7e6f7"
+                    stroke="#3a6ea5"
+                    stroke-width="2"/>
+
+                <polygon
+                    points="198,70 152,80 145,35 192,25"
+                    fill="#d7e6f7"
+                    stroke="#3a6ea5"
+                    stroke-width="2"/>
+
+                <!-- Rød side etter rotasjon -->
+
+                <line
+                    x1="152"
+                    y1="80"
+                    x2="145"
+                    y2="35"
+                    stroke="red"
+                    stroke-width="4"/>
+
+                <!-- Hjelpelinjer -->
+
+                <line x1="65" y1="25" x2="175" y2="105" class="helper"/>
+                <line x1="35" y1="60" x2="205" y2="70" class="helper"/>
+                <line x1="95" y1="95" x2="145" y2="35" class="helper"/>
+
+                <!-- Punkt A -->
+
+                <circle cx="120" cy="65" r="4" fill="black"/>
+
+                <text x="130" y="70" class="text">A</text>
+
+            </svg>
+
+        </div>
+
+        <div class="label">Punktsymmetri</div>
+        <div class="info">Rotasjon 180° om punkt A.</div>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- ROTASJONSSYMMETRI                     -->
+    <!-- ===================================== -->
+
+    <div class="card">
+
+        <div class="top-area">
+
+<svg id="rotationFigure"
+     class="star-container"
+     viewBox="0 0 120 120"
+     style="background:white;">
+
+                <!-- Rød arm -->
+
+                <polygon
+                    points="60,5 67,28 53,28"
+                    fill="red"/>
+
+                <!-- Stjerne -->
+
+                <polygon
+                    points="
+                    60,5
+                    73,42
+                    113,42
+                    80,65
+                    92,103
+                    60,79
+                    28,103
+                    40,65
+                    7,42
+                    47,42"
+                    fill="gold"
+                    stroke="#b88d00"
+                    stroke-width="2"/>
+
+            </svg>
+
+        </div>
+
+        <div class="demo">
+
+            <svg width="240" height="130">
+
+                <polygon
+                    points="
+                    120,15
+                    132,50
+                    170,50
+                    140,72
+                    150,105
+                    120,85
+                    90,105
+                    100,72
+                    70,50
+                    108,50"
+                    fill="gold"
+                    stroke="#b88d00"
+                    stroke-width="2"/>
+
+                <circle cx="120" cy="65" r="4" fill="black"/>
+
+                <line
+                    x1="120"
+                    y1="65"
+                    x2="120"
+                    y2="15"
+                    class="helper"/>
+
+                <line
+                    x1="120"
+                    y1="65"
+                    x2="170"
+                    y2="50"
+                    class="helper"/>
+
+                <path
+                    d="M120 35
+                       A30 30 0 0 1 148 56"
+                    fill="none"
+                    stroke="#555"
+                    stroke-width="2"/>
+
+                <text
+                    x="145"
+                    y="42"
+                    class="text"
+                    font-weight="bold">
+                    72°
+                </text>
+
+            </svg>
+
+        </div>
+
+        <div class="label">Rotasjonssymmetri</div>
+        <div class="info">Femtagget stjerne rotert 72°.</div>
+
+    </div>
+
+</div>
+
+<script>
+function toggleMirror(){
+    document
+        .getElementById("mirrorFigure")
+        .classList.toggle("flip");
+}
+
+function togglePoint(){
+    document
+        .getElementById("pointFigure")
+        .classList.toggle("rotate180");
+}
+
+function toggleRotation(){
+    document
+        .getElementById("rotationFigure")
+        .classList.toggle("rotate72");
+}
+</script>
+
+</body>
+</html>
